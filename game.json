@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Blackjack",
+  "description": "Hit, stand, double down or split and beat the dealer to 21 in classic Blackjack with free play chips, no real money. Free in your browser.",
+  "about": "Blackjack is the most famous card game of the casino table, here played purely for fun with free chips. You start with 1,000 chips, place a bet and receive two cards, while the dealer gets one card face up and one face down. Get closer to 21 than the dealer without going over and you double your bet; a natural Blackjack with your first two cards pays 3 to 2.\n\nOn your turn you can hit for another card, stand, double down for one last card at twice the bet, or split a pair into two separate hands. The dealer then reveals the hidden card and must draw until reaching 17, standing on a soft 17. Cards come from a six-deck shoe that is reshuffled when it runs low.\n\nNo real money is involved: if you run out of chips, the house simply gives you another 1,000.",
+  "howToPlay": "Tap the chips to set your bet and press Deal. Hit to take cards and Stand when you are happy with your total; going over 21 loses the hand. Double down to double your bet for exactly one more card, or split two cards of the same value into two hands. Number cards count their value, face cards count 10 and Aces count 1 or 11.",
+  "controls": [
+    {
+      "input": "Click / Tap",
+      "action": "Choose chips and actions"
+    },
+    {
+      "input": "1 – 4 / Space",
+      "action": "Add a chip / deal"
+    },
+    {
+      "input": "H / S",
+      "action": "Hit / stand"
+    },
+    {
+      "input": "D / X",
+      "action": "Double down / split"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Stand on 17 or more, and on 12 to 16 when the dealer shows 2 to 6.",
+    "Hit 12 to 16 when the dealer shows 7 or higher.",
+    "Double down on 11, and on 10 unless the dealer shows a 10 or an Ace.",
+    "Always split Aces and 8s; never split 10s or 5s."
+  ],
+  "faq": [
+    {
+      "question": "Is Blackjack free to play?",
+      "answer": "Yes. Blackjack is free and runs in your browser. It uses play chips only: there is no real money, no betting and nothing to buy."
+    },
+    {
+      "question": "Can I play Blackjack on a phone or tablet?",
+      "answer": "Yes. All the chips and actions are large buttons designed for touch, in both portrait and landscape."
+    },
+    {
+      "question": "What happens if I run out of chips?",
+      "answer": "You get another 1,000 free chips and can keep playing. Your chip count is saved in your browser."
+    }
+  ],
+  "category": "Card",
+  "tags": [
+    "blackjack",
+    "21",
+    "cards",
+    "casino",
+    "classic"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.png",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ],
+  "added": "2026-11-26",
+  "draft": false
+}
