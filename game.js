@@ -45,7 +45,7 @@
   const B = { clear: $('b-clear'), deal: $('b-deal'), hit: $('b-hit'), stand: $('b-stand'), double: $('b-double'), split: $('b-split'), next: $('b-next') };
 
   // ── state ─────────────────────────────────────────
-  let W = 0, H = 0, dpr = 1, barH = 68;
+  let W = 0, H = 0, dpr = 1;
   let state = 'menu';                 // menu | playing | paused | over
   let mode = 'classic';               // classic | practice
   let soundOn = store.get('sound', true);
@@ -303,11 +303,35 @@
   }
 
   // ── view ──────────────────────────────────────────
+  // Margini dal bordo (px CSS, come snake/blast-maze): tavolo e scritte a EDGE dai bordi, pulsanti a
+  // CTRL_SIDE dai lati e CTRL_BOTTOM dal fondo, GAP tra pulsanti e tavolo; riga in alto (fiches) a HEAD_X dai
+  // lati e HEAD_Y dall'alto, lontana dagli angoli arrotondati; più la zona sicura del telefono (SAFE).
+  const EDGE = 16, CTRL_SIDE = 24, CTRL_BOTTOM = 26, GAP = 14, HEAD_X = 24, HEAD_Y = 16;
+  const BTN = 48, SIDE_W = 140;   // altezza dei pulsanti; larghezza della colonna a destra (telefono in orizzontale)
+  let SAFE = { t: 0, r: 0, b: 0, l: 0 }, safeEl = null, side = false;
+  function readSafe() {
+    if (!safeEl) {
+      safeEl = document.createElement('div');
+      safeEl.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+      document.body.appendChild(safeEl);
+    }
+    const cs = getComputedStyle(safeEl);
+    SAFE = { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+  }
+  const feltTop = () => SAFE.t + HEAD_Y + 44 + 10;                         // sotto saldo e pulsanti pausa/audio
+  const bottomBarH = () => GAP + (W < 560 ? BTN * 2 + 8 : BTN) + CTRL_BOTTOM + SAFE.b; // vedi .bar in style.css
+  const cardH = (w, h) => Math.min(168, (h - 112) / 2, (w / 4.6) * 1.4);   // 168: carte al massimo, come in layout
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    barH = bar.classList.contains('hidden') ? 0 : bar.getBoundingClientRect().height;
+    readSafe();
+    // pulsanti sotto il tavolo o (in orizzontale) in colonna a destra: tiene quella con le carte più grandi
+    const top = feltTop(), fullW = W - SAFE.l - SAFE.r - EDGE * 2;
+    const chBottom = cardH(fullW, H - top - bottomBarH());
+    const chSide = W > H ? cardH(fullW + EDGE - CTRL_SIDE - SIDE_W - GAP, H - top - EDGE - SAFE.b) : -1;
+    side = chSide > chBottom + 4;
+    bar.classList.toggle('side', side);
   }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
   function text(s, x, y, size, col, align, weight) {
@@ -333,8 +357,10 @@
   const ease = t => 1 - Math.pow(1 - t, 3);
 
   function layout() {
-    const top = 62, bottom = H - barH - 6;
-    const felt = { x: 8, y: top, w: W - 16, h: Math.max(120, bottom - top) };
+    const top = feltTop(), x = SAFE.l + EDGE;
+    const bottom = side ? H - SAFE.b - EDGE : H - bottomBarH();
+    const w = side ? W - x - SAFE.r - CTRL_SIDE - SIDE_W - GAP : W - x - SAFE.r - EDGE;
+    const felt = { x, y: top, w, h: Math.max(120, bottom - top) };
     const avail = felt.h;
     const ch = clamp(Math.min((avail - 112) / 2, (W / 4.6) * 1.4), 56, 168), cw = ch / 1.4;
     // banco e giocatore vicini al centro del panno (niente vuoto enorme sui telefoni alti)
@@ -360,7 +386,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
     if (state === 'menu') return;
-    const L = layout(), f = L.felt;
+    const L = layout(), f = L.felt, CX = f.x + f.w / 2;   // scritte e carte centrate sul tavolo
     // panno
     rr(f.x, f.y, f.w, f.h, 22); ctx.fillStyle = COL.felt; ctx.fill();
     // sabot
@@ -373,17 +399,18 @@
     ctx.beginPath(); ctx.moveTo(f.x + 24, L.midY); ctx.lineTo(f.x + f.w - 24, L.midY); ctx.stroke();
 
     // saldo (fuori dal panno, in alto a sinistra)
-    text(fmt(bank), 16, 24, 22, COL.text, 'left', 900);
+    const hx = SAFE.l + HEAD_X, hy = SAFE.t + HEAD_Y;   // lontano dagli angoli arrotondati
+    text(fmt(bank), hx, hy + 11, 22, COL.text, 'left', 900);
     ctx.font = '900 22px system-ui, -apple-system, "Segoe UI", sans-serif';
     const bw = ctx.measureText(fmt(bank)).width;
-    text(mode === 'practice' ? 'chips · practice' : 'chips · just for fun', 16 + bw + 8, 26, 13, COL.muted, 'left', 700);
-    if (W >= 420) text('Blackjack pays 3 to 2 · dealer stands on soft 17', 16, 46, 12, COL.muted, 'left', 600);
+    text(mode === 'practice' ? 'chips · practice' : 'chips · just for fun', hx + bw + 8, hy + 13, 13, COL.muted, 'left', 700);
+    if (W >= 440) text('Blackjack pays 3 to 2 · dealer stands on soft 17', hx, hy + 33, 12, COL.muted, 'left', 600);
 
     // banco
     if (dealer.length) {
-      drawHand(dealer, W / 2, L.dealerY, L.cw, L.ch, !holeUp, f.w * 0.6);
+      drawHand(dealer, CX, L.dealerY, L.cw, L.ch, !holeUp, f.w * 0.6);
       const d = total(holeUp ? dealer : [dealer[0]]);
-      pill(W / 2, L.dealerY + L.ch + 18, 'Dealer ' + d.t + (d.t > 21 ? ' · bust' : ''), COL.pill, COL.onFelt);
+      pill(CX, L.dealerY + L.ch + 18, 'Dealer ' + d.t + (d.t > 21 ? ' · bust' : ''), COL.pill, COL.onFelt);
     }
     // mani del giocatore
     if (hands.length) {
@@ -410,10 +437,10 @@
       const r = clamp(L.cw * 0.3, 16, 26), y = L.midY + 26 + r;
       if (bet) {
         ctx.font = '800 18px system-ui, sans-serif';
-        const tw = ctx.measureText('Bet ' + fmt(bet)).width, x0 = W / 2 - (2 * r + 12 + tw) / 2;
+        const tw = ctx.measureText('Bet ' + fmt(bet)).width, x0 = CX - (2 * r + 12 + tw) / 2;
         stack(x0 + r, y + r * 0.4, bet, r);
         text('Bet ' + fmt(bet), x0 + 2 * r + 12, y, 18, COL.onFelt, 'left', 800);
-      } else text('Tap the chips below', W / 2, y, 15, COL.onFeltMuted, 'center', 700);
+      } else text(side ? 'Tap the chips' : 'Tap the chips below', CX, y, 15, COL.onFeltMuted, 'center', 700);
     }
     // messaggio
     const tip = mode === 'practice' ? bestMove() : null;
@@ -422,14 +449,14 @@
       const y = phase === 'bet' ? L.midY - 18 : L.midY;
       ctx.font = '900 ' + s + 'px system-ui, sans-serif';
       const w = ctx.measureText(msg).width + 28;
-      rr(W / 2 - w / 2, y - s * 0.9, w, s * 1.8, s * 0.9); ctx.fillStyle = COL.felt; ctx.fill();
-      text(msg, W / 2, y + 1, s * (1 + pulse * 0.08), COL.onFelt, 'center', 900);
+      rr(CX - w / 2, y - s * 0.9, w, s * 1.8, s * 0.9); ctx.fillStyle = COL.felt; ctx.fill();
+      text(msg, CX, y + 1, s * (1 + pulse * 0.08), COL.onFelt, 'center', 900);
     } else if (tip) {
       const s = 16, label = 'Tip: ' + tip[0].toUpperCase() + tip.slice(1);
       ctx.font = '800 ' + s + 'px system-ui, sans-serif';
       const w = ctx.measureText(label).width + 24;
-      rr(W / 2 - w / 2, L.midY - 15, w, 30, 15); ctx.fillStyle = '#fbbf24'; ctx.fill();
-      text(label, W / 2, L.midY + 1, s, '#161622', 'center', 800);
+      rr(CX - w / 2, L.midY - 15, w, 30, 15); ctx.fillStyle = '#fbbf24'; ctx.fill();
+      text(label, CX, L.midY + 1, s, '#161622', 'center', 800);
     }
   }
 
