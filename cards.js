@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-  const RED = '#d2273f', BLACK = '#1c1f2b';
+  const RED = '#c8102e', BLACK = '#161622';
   const isRed = s => s === 1 || s === 2;
 
   function suit(c, s, x, y, size, color) {
@@ -54,11 +54,8 @@
   // carta scoperta; hl: 'sel' | 'hint' | 'drop' | null
   function face(c, x, y, w, h, card, hl, dim) {
     const r = w * 0.09;
-    c.save();
-    c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = w * 0.08; c.shadowOffsetY = w * 0.03;
-    rr(c, x, y, w, h, r); c.fillStyle = '#fffdf8'; c.fill();
-    c.restore();
-    rr(c, x, y, w, h, r); c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1; c.stroke();
+    rr(c, x, y, w, h, r); c.fillStyle = '#ffffff'; c.fill();
+    c.strokeStyle = 'rgba(22,22,34,.22)'; c.lineWidth = 1; c.stroke();
     const col = isRed(card.s) ? RED : BLACK;
     const fs = Math.max(10, w * 0.26);
     c.fillStyle = col;
@@ -77,16 +74,14 @@
     } else {
       // figure: cornice colorata con iniziale e seme
       const fx = x + w * 0.14, fy = y + h * 0.33, fw = w * 0.72, fh = h * 0.58;
-      const g = c.createLinearGradient(fx, fy, fx, fy + fh);
-      g.addColorStop(0, isRed(card.s) ? '#ffe3e6' : '#e3e8f7'); g.addColorStop(1, isRed(card.s) ? '#ffc9d0' : '#c9d3ef');
-      rr(c, fx, fy, fw, fh, w * 0.06); c.fillStyle = g; c.fill();
+      rr(c, fx, fy, fw, fh, w * 0.06); c.fillStyle = isRed(card.s) ? '#ffe8eb' : '#e8ecf7'; c.fill();
       c.strokeStyle = col; c.lineWidth = Math.max(1, w * 0.02); c.stroke();
       c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = `900 ${fh * 0.42}px Georgia, "Times New Roman", serif`;
+      c.font = `900 ${fh * 0.42}px system-ui, -apple-system, "Segoe UI", sans-serif`;
       c.fillText(label, fx + fw / 2, fy + fh * 0.4);
       suit(c, card.s, fx + fw / 2, fy + fh * 0.78, fh * 0.26);
       // corona per il re, punto per la regina
-      if (card.r === 13) { c.beginPath(); const cx = fx + fw / 2, cy = fy + fh * 0.1, cw = fw * 0.36; c.moveTo(cx - cw / 2, cy + 6); c.lineTo(cx - cw / 2, cy - 4); c.lineTo(cx - cw / 4, cy + 1); c.lineTo(cx, cy - 6); c.lineTo(cx + cw / 4, cy + 1); c.lineTo(cx + cw / 2, cy - 4); c.lineTo(cx + cw / 2, cy + 6); c.closePath(); c.fillStyle = '#e0b030'; c.fill(); }
+      if (card.r === 13) { c.beginPath(); const cx = fx + fw / 2, cy = fy + fh * 0.1, cw = fw * 0.36; c.moveTo(cx - cw / 2, cy + 6); c.lineTo(cx - cw / 2, cy - 4); c.lineTo(cx - cw / 4, cy + 1); c.lineTo(cx, cy - 6); c.lineTo(cx + cw / 4, cy + 1); c.lineTo(cx + cw / 2, cy - 4); c.lineTo(cx + cw / 2, cy + 6); c.closePath(); c.fillStyle = col; c.fill(); }
     }
     if (dim) { rr(c, x, y, w, h, r); c.fillStyle = 'rgba(0,0,0,.25)'; c.fill(); }
     if (hl) {
@@ -98,24 +93,13 @@
   }
 
   function back(c, x, y, w, h, color) {
-    const r = w * 0.09;
-    c.save();
-    c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = w * 0.08; c.shadowOffsetY = w * 0.03;
-    rr(c, x, y, w, h, r); c.fillStyle = '#fff'; c.fill();
-    c.restore();
-    const m = w * 0.06;
-    const g = c.createLinearGradient(x, y, x + w, y + h);
-    g.addColorStop(0, color || '#3d5afe'); g.addColorStop(1, shade(color || '#3d5afe'));
-    rr(c, x + m, y + m, w - m * 2, h - m * 2, r * 0.7); c.fillStyle = g; c.fill();
-    c.save(); rr(c, x + m, y + m, w - m * 2, h - m * 2, r * 0.7); c.clip();
-    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = Math.max(1, w * 0.025);
-    for (let k = -h; k < w + h; k += w * 0.16) { c.beginPath(); c.moveTo(x + k, y); c.lineTo(x + k - h, y + h); c.stroke(); c.beginPath(); c.moveTo(x + k - h, y); c.lineTo(x + k, y + h); c.stroke(); }
-    c.restore();
-  }
-  function shade(hex) {
-    const n = parseInt(hex.slice(1), 16);
-    const f = v => Math.max(0, Math.round(v * 0.62));
-    return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
+    const r = w * 0.09, m = w * 0.07;
+    rr(c, x, y, w, h, r); c.fillStyle = '#ffffff'; c.fill();
+    c.strokeStyle = 'rgba(22,22,34,.22)'; c.lineWidth = 1; c.stroke();
+    rr(c, x + m, y + m, w - m * 2, h - m * 2, r * 0.7); c.fillStyle = color || '#6a4af0'; c.fill();
+    // motivo semplice: un rombo chiaro al centro
+    c.fillStyle = 'rgba(255,255,255,.28)';
+    c.beginPath(); c.moveTo(x + w / 2, y + h * 0.3); c.lineTo(x + w * 0.7, y + h / 2); c.lineTo(x + w / 2, y + h * 0.7); c.lineTo(x + w * 0.3, y + h / 2); c.closePath(); c.fill();
   }
   function slot(c, x, y, w, h, label) {
     rr(c, x, y, w, h, w * 0.09);
