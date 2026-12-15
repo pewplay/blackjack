@@ -1,34 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
   <title>Blackjack</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #0d3b2a; --accent: #f2c14e; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Blackjack game area"></canvas>
+  <main id="app">
+    <canvas id="game" aria-label="Blackjack table"></canvas>
 
     <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
 
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+    <div id="bar" class="bar hidden">
+      <div id="g-bet" class="grp grp-bet">
+        <div class="chips" role="group" aria-label="Add a chip">
+          <button class="chip" type="button" data-chip="10" style="--c:#2563eb" aria-label="Add 10">10</button>
+          <button class="chip" type="button" data-chip="25" style="--c:#15803d" aria-label="Add 25">25</button>
+          <button class="chip" type="button" data-chip="100" style="--c:#161622" aria-label="Add 100">100</button>
+          <button class="chip" type="button" data-chip="500" style="--c:#7c3aed" aria-label="Add 500">500</button>
+        </div>
+        <div class="acts">
+          <button id="b-clear" class="pp-btn" type="button">Clear</button>
+          <button id="b-deal" class="pp-btn primary" type="button">Deal</button>
+        </div>
+      </div>
+      <div id="g-play" class="grp grp-play hidden">
+        <button id="b-hit" class="pp-btn" type="button">Hit</button>
+        <button id="b-stand" class="pp-btn" type="button">Stand</button>
+        <button id="b-double" class="pp-btn" type="button">Double</button>
+        <button id="b-split" class="pp-btn" type="button">Split</button>
+      </div>
+      <div id="g-result" class="grp grp-result hidden">
+        <button id="b-next" class="pp-btn primary" type="button">Next hand</button>
+      </div>
+    </div>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#1d6b48"/><g transform="rotate(-12 19 27)"><rect x="9" y="13" width="20" height="28" rx="3" fill="#fff"/><text x="13" y="24" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#161622">A</text><path d="M19 26l5 6h-10z" fill="#161622"/></g><g transform="rotate(10 33 25)"><rect x="23" y="11" width="20" height="28" rx="3" fill="#fff"/><text x="27" y="22" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#c8102e">K</text><path d="M33 33c-6-4-6-9-2-9 1 0 2 1 2 2 0-1 1-2 2-2 4 0 4 5-2 9z" fill="#c8102e"/></g></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Blackjack</h1>
+            <p class="pp-start-lead">Beat the dealer to 21 without going over. Free play chips only, no real money.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect x="6" y="6" width="148" height="78" rx="12" fill="#1d6b48"/><rect x="58" y="12" width="20" height="28" rx="3" fill="#fff"/><text x="62" y="23" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#161622">10</text><rect x="82" y="12" width="20" height="28" rx="3" fill="#fff"/><rect x="85" y="15" width="14" height="22" rx="2" fill="#6a4af0"/><rect x="58" y="50" width="20" height="28" rx="3" fill="#fff"/><text x="62" y="61" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#c8102e">A</text><rect x="82" y="50" width="20" height="28" rx="3" fill="#fff"/><text x="86" y="61" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#161622">K</text><circle cx="126" cy="64" r="11" fill="#7c3aed"/><circle cx="126" cy="64" r="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="30" cy="64" r="11" fill="#2563eb"/><circle cx="30" cy="64" r="6" fill="none" stroke="#fff" stroke-width="2"/></svg>
+            <h2 class="pp-mode-title">Classic</h2>
+            <p id="classic-text" class="pp-mode-text">Start with 1,000 chips. Your chips are saved between visits.</p>
+            <button id="btn-classic" class="pp-btn primary" type="button">Play</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect x="6" y="6" width="148" height="78" rx="12" fill="#1d6b48"/><rect x="48" y="26" width="24" height="34" rx="3" fill="#fff"/><text x="52" y="39" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#161622">8</text><rect x="76" y="26" width="24" height="34" rx="3" fill="#fff"/><text x="80" y="39" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#c8102e">8</text><rect x="104" y="30" width="38" height="18" rx="9" fill="#fbbf24"/><text x="123" y="42.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#161622">Split</text></svg>
+            <h2 class="pp-mode-title">Practice</h2>
+            <p class="pp-mode-text">Fresh 1,000 chips and a tip for the best move on every hand.</p>
+            <button id="btn-practice" class="pp-btn primary" type="button">Practice</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#1d6b48"/><g transform="rotate(-12 19 27)"><rect x="9" y="13" width="20" height="28" rx="3" fill="#fff"/><text x="13" y="24" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#161622">A</text><path d="M19 26l5 6h-10z" fill="#161622"/></g><g transform="rotate(10 33 25)"><rect x="23" y="11" width="20" height="28" rx="3" fill="#fff"/><text x="27" y="22" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#c8102e">K</text><path d="M33 33c-6-4-6-9-2-9 1 0 2 1 2 2 0-1 1-2 2-2 4 0 4 5-2 9z" fill="#c8102e"/></g></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Blackjack</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script src="kit.js"></script>
   <script src="cards.js"></script>
   <script src="game.js"></script>
 </body>

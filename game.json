@@ -1,17 +1,25 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Blackjack",
-  "description": "Hit, stand, double down or split and beat the dealer to 21 in classic Blackjack with free play chips, no real money. Free in your browser.",
-  "about": "Blackjack is the most famous card game of the casino table, here played purely for fun with free chips. You start with 1,000 chips, place a bet and receive two cards, while the dealer gets one card face up and one face down. Get closer to 21 than the dealer without going over and you double your bet; a natural Blackjack with your first two cards pays 3 to 2.\n\nOn your turn you can hit for another card, stand, double down for one last card at twice the bet, or split a pair into two separate hands. The dealer then reveals the hidden card and must draw until reaching 17, standing on a soft 17. Cards come from a six-deck shoe that is reshuffled when it runs low.\n\nNo real money is involved: if you run out of chips, the house simply gives you another 1,000.",
-  "howToPlay": "Tap the chips to set your bet and press Deal. Hit to take cards and Stand when you are happy with your total; going over 21 loses the hand. Double down to double your bet for exactly one more card, or split two cards of the same value into two hands. Number cards count their value, face cards count 10 and Aces count 1 or 11.",
+  "description": "Hit, stand, double down or split and beat the dealer to 21 in classic Blackjack with free play chips, plus a Practice mode with tips. Free in your browser.",
+  "about": "Blackjack is the best-known card game of the casino table, here played purely for fun with free chips and no real money. You place a bet and receive two cards, while the dealer gets one card face up and one face down. Get closer to 21 than the dealer without going over and you double your bet; a natural Blackjack with your first two cards pays 3 to 2.\n\nOn your turn you can hit for another card, stand, double down for one last card at twice the bet, or split a pair into separate hands, up to four. The dealer then turns the hidden card and must draw to 17, standing on a soft 17. Cards come from a six-deck shoe that is reshuffled when it runs low.\n\nPick Classic to keep your chip count between visits and chase your best total, or Practice to start fresh with 1,000 chips and a tip for the textbook move on every hand, a quick way to learn basic strategy. The clean table follows your light or dark theme and works with mouse, touch or keyboard.",
+  "howToPlay": "Tap the chips to set your bet and press Deal. Hit to take a card and Stand when you are happy with your total; going over 21 loses the hand. Double down to double your bet for exactly one more card, or split two cards of the same value into two hands. Number cards count their value, face cards count 10 and Aces count 1 or 11. If you run out of chips, the game is over and you can start again with 1,000.",
   "controls": [
     {
       "input": "Click / Tap",
       "action": "Choose chips and actions"
     },
     {
-      "input": "1 – 4 / Space",
-      "action": "Add a chip / deal"
+      "input": "1 – 4",
+      "action": "Add a 10, 25, 100 or 500 chip"
+    },
+    {
+      "input": "Enter / Space",
+      "action": "Deal / next hand"
+    },
+    {
+      "input": "C / Backspace",
+      "action": "Clear the bet"
     },
     {
       "input": "H / S",
@@ -30,7 +38,8 @@
     "Stand on 17 or more, and on 12 to 16 when the dealer shows 2 to 6.",
     "Hit 12 to 16 when the dealer shows 7 or higher.",
     "Double down on 11, and on 10 unless the dealer shows a 10 or an Ace.",
-    "Always split Aces and 8s; never split 10s or 5s."
+    "Always split Aces and 8s; never split 10s or 5s.",
+    "Not sure? Play a few hands in Practice mode: the suggested move is highlighted every time."
   ],
   "faq": [
     {
@@ -38,12 +47,16 @@
       "answer": "Yes. Blackjack is free and runs in your browser. It uses play chips only: there is no real money, no betting and nothing to buy."
     },
     {
+      "question": "What is the difference between Classic and Practice?",
+      "answer": "Classic saves your chips in your browser so you can come back and keep building your total. Practice always starts from 1,000 chips and shows the best basic-strategy move for each hand."
+    },
+    {
       "question": "Can I play Blackjack on a phone or tablet?",
-      "answer": "Yes. All the chips and actions are large buttons designed for touch, in both portrait and landscape."
+      "answer": "Yes. The chips and actions are large buttons made for touch, in both portrait and landscape."
     },
     {
       "question": "What happens if I run out of chips?",
-      "answer": "You get another 1,000 free chips and can keep playing. Your chip count is saved in your browser."
+      "answer": "The game ends and you can start again right away with 1,000 free chips."
     }
   ],
   "category": "Card",
