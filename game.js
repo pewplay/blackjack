@@ -391,9 +391,9 @@
     rr(f.x, f.y, f.w, f.h, 22); ctx.fillStyle = COL.felt; ctx.fill();
     // sabot
         ctx.save(); rr(f.x, f.y, f.w, f.h, 22); ctx.clip();
-    C.back(ctx, f.x + f.w - L.cw - 14, f.y + 10 - L.ch * 0.6, L.cw, L.ch, '#6a4af0');
+    C.back(ctx, f.x + f.w - L.cw - 14, f.y + 74 - L.ch * 0.6, L.cw, L.ch, '#6a4af0');
     ctx.restore();
-    rr(f.x + f.w - L.cw - 18, f.y + 6 + L.ch * 0.12, L.cw + 8, L.ch * 0.3, 8); ctx.fillStyle = COL.shoe; ctx.fill();
+    rr(f.x + f.w - L.cw - 18, f.y + 64 + L.ch * 0.12, L.cw + 8, L.ch * 0.3, 8); ctx.fillStyle = COL.shoe; ctx.fill();
     // linea del tavolo e regole
     ctx.strokeStyle = COL.feltLine; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(f.x + 24, L.midY); ctx.lineTo(f.x + f.w - 24, L.midY); ctx.stroke();
