@@ -96,9 +96,9 @@
     const r = w * 0.09, m = w * 0.07;
     rr(c, x, y, w, h, r); c.fillStyle = '#ffffff'; c.fill();
     c.strokeStyle = 'rgba(22,22,34,.22)'; c.lineWidth = 1; c.stroke();
-    rr(c, x + m, y + m, w - m * 2, h - m * 2, r * 0.7); c.fillStyle = color || '#6a4af0'; c.fill();
+    rr(c, x + m, y + m, w - m * 2, h - m * 2, r * 0.7); c.fillStyle = color || '#a31621'; c.fill();
     // motivo semplice: un rombo chiaro al centro
-    c.fillStyle = 'rgba(255,255,255,.28)';
+    c.fillStyle = 'rgba(242,193,78,.85)';
     c.beginPath(); c.moveTo(x + w / 2, y + h * 0.3); c.lineTo(x + w * 0.7, y + h / 2); c.lineTo(x + w / 2, y + h * 0.7); c.lineTo(x + w * 0.3, y + h / 2); c.closePath(); c.fill();
   }
   function slot(c, x, y, w, h, label) {

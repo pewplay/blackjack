@@ -2,7 +2,7 @@
 
 ▶ **[Play Blackjack on PewPlay](https://www.pewplay.com/blackjack/)** — free, in your browser, no download.
 
-Hit, stand, double down or split and beat the dealer to 21 in classic Blackjack with free play chips, plus a Practice mode with tips. Free in your browser.
+Hit, stand, double down or split and beat the dealer to 21 on a green felt table with a walnut rail, free play chips and a Practice mode with tips. Free in your browser.
 
 ## How to play
 
@@ -16,7 +16,15 @@ Tap the chips to set your bet and press Deal. Hit to take a card and Stand when 
 | C / Backspace | Clear the bet |
 | H / S | Hit / stand |
 | D / X | Double down / split |
-| Esc / P | Pause |
+| Red button, top right | Fullscreen on/off (also in the menu) |
+| Esc / P | Pause (in fullscreen, Esc leaves fullscreen) |
+
+Your chips and both totals sit big at the top centre, the mode at the top left, and the red button at the top right toggles fullscreen from inside the game, menu included.
+
+## Modes
+
+- **Classic** — 1,000 free chips, saved between visits; chase your best total.
+- **Practice** — fresh 1,000 chips and a basic-strategy tip on every hand.
 
 ## Run it locally
 
@@ -29,4 +37,4 @@ You can reuse it, also commercially, as long as you credit PewPlay: see [CREDITS
 
 ## Notes
 
-Hit, stand, double down or split and beat the dealer to 21 in classic Blackjack with free play chips, plus a Practice mode with tips. Free in your browser.
+Green felt, walnut rail, gold trim: Dealer, chips and your total big at the top centre, mode top-left, red fullscreen button top-right. No real money, ever.

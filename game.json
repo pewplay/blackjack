@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Blackjack",
-  "description": "Hit, stand, double down or split and beat the dealer to 21 in classic Blackjack with free play chips, plus a Practice mode with tips. Free in your browser.",
-  "about": "Blackjack is the best-known card game of the casino table, here played purely for fun with free chips and no real money. You place a bet and receive two cards, while the dealer gets one card face up and one face down. Get closer to 21 than the dealer without going over and you double your bet; a natural Blackjack with your first two cards pays 3 to 2.\n\nOn your turn you can hit for another card, stand, double down for one last card at twice the bet, or split a pair into separate hands, up to four. The dealer then turns the hidden card and must draw to 17, standing on a soft 17. Cards come from a six-deck shoe that is reshuffled when it runs low.\n\nPick Classic to keep your chip count between visits and chase your best total, or Practice to start fresh with 1,000 chips and a tip for the textbook move on every hand, a quick way to learn basic strategy. The clean table follows your light or dark theme and works with mouse, touch or keyboard.",
-  "howToPlay": "Tap the chips to set your bet and press Deal. Hit to take a card and Stand when you are happy with your total; going over 21 loses the hand. Double down to double your bet for exactly one more card, or split two cards of the same value into two hands. Number cards count their value, face cards count 10 and Aces count 1 or 11. If you run out of chips, the game is over and you can start again with 1,000.",
+  "description": "Hit, stand, double down or split and beat the dealer to 21 on a green felt table with free play chips, plus a Practice mode with tips. Free in your browser.",
+  "about": "Blackjack is the best-known card game of the casino table, here played purely for fun with free chips and no real money, on a green felt table with a walnut rail and gold trim. You place a bet and receive two cards, while the dealer gets one card face up and one face down. Get closer to 21 than the dealer without going over and you double your bet; a natural Blackjack with your first two cards pays 3 to 2. Your chip count and both totals sit big at the top centre, so you always know where the hand stands.\n\nOn your turn you can hit for another card, stand, double down for one last card at twice the bet, or split a pair into separate hands, up to four. The dealer then turns the hidden card and must draw to 17, standing on a soft 17. Cards come from a six-deck shoe that is reshuffled when it runs low.\n\nPick Classic to keep your chip count between visits and chase your best total, or Practice to start fresh with 1,000 chips and a tip for the textbook move on every hand, a quick way to learn basic strategy. The table follows your light or dark theme and works with mouse, touch or keyboard. The red button at the top right switches fullscreen on and off from inside the game, in the menu too, so you can always get back out.",
+  "howToPlay": "Tap the chips to set your bet and press Deal. Hit to take a card and Stand when you are happy with your total; going over 21 loses the hand. Double down to double your bet for exactly one more card, or split two cards of the same value into two hands. Number cards count their value, face cards count 10 and Aces count 1 or 11. Your chips and both totals are shown big at the top centre. If you run out of chips, the game is over and you can start again with 1,000.",
   "controls": [
     {
       "input": "Click / Tap",
@@ -30,8 +30,12 @@
       "action": "Double down / split"
     },
     {
+      "input": "Red button, top right",
+      "action": "Fullscreen on/off, also from the menu"
+    },
+    {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause (in fullscreen, Esc leaves fullscreen)"
     }
   ],
   "tips": [
@@ -39,7 +43,8 @@
     "Hit 12 to 16 when the dealer shows 7 or higher.",
     "Double down on 11, and on 10 unless the dealer shows a 10 or an Ace.",
     "Always split Aces and 8s; never split 10s or 5s.",
-    "Not sure? Play a few hands in Practice mode: the suggested move is highlighted every time."
+    "Not sure? Play a few hands in Practice mode: the suggested move is highlighted every time.",
+    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
   ],
   "faq": [
     {
@@ -52,11 +57,15 @@
     },
     {
       "question": "Can I play Blackjack on a phone or tablet?",
-      "answer": "Yes. The chips and actions are large buttons made for touch, in both portrait and landscape."
+      "answer": "Yes. The chips and actions are large buttons made for touch, in both portrait and landscape, and your chip count stays big at the top centre."
     },
     {
       "question": "What happens if I run out of chips?",
       "answer": "The game ends and you can start again right away with 1,000 free chips."
+    },
+    {
+      "question": "How do I use fullscreen?",
+      "answer": "Tap the red button at the top right: it works in the menu and during the hand, and tapping it again (or pressing Esc) leaves fullscreen. On iPhone, where Safari does not offer element fullscreen, the button is hidden."
     }
   ],
   "category": "Card",
