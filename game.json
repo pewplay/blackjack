@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Blackjack",
-  "description": "Hit, stand, double down or split and beat the dealer to 21 on a green felt table with free play chips, plus a Practice mode with tips. Free in your browser.",
-  "about": "Blackjack is the best-known card game of the casino table, here played purely for fun with free chips and no real money, on a green felt table with a walnut rail and gold trim. You place a bet and receive two cards, while the dealer gets one card face up and one face down. Get closer to 21 than the dealer without going over and you double your bet; a natural Blackjack with your first two cards pays 3 to 2. Your chip count and both totals sit big at the top centre, so you always know where the hand stands.\n\nOn your turn you can hit for another card, stand, double down for one last card at twice the bet, or split a pair into separate hands, up to four. The dealer then turns the hidden card and must draw to 17, standing on a soft 17. Cards come from a six-deck shoe that is reshuffled when it runs low.\n\nPick Classic to keep your chip count between visits and chase your best total, or Practice to start fresh with 1,000 chips and a tip for the textbook move on every hand, a quick way to learn basic strategy. The table follows your light or dark theme and works with mouse, touch or keyboard. The red button at the top right switches fullscreen on and off from inside the game, in the menu too, so you can always get back out.",
-  "howToPlay": "Tap the chips to set your bet and press Deal. Hit to take a card and Stand when you are happy with your total; going over 21 loses the hand. Double down to double your bet for exactly one more card, or split two cards of the same value into two hands. Number cards count their value, face cards count 10 and Aces count 1 or 11. Your chips and both totals are shown big at the top centre. If you run out of chips, the game is over and you can start again with 1,000.",
+  "seoTitle": "Blackjack: Free 21 Card Game Online",
+  "description": "Blackjack with free chips in your browser: hit, stand, double down or split to beat the dealer to 21, or use Practice mode with basic strategy tips.",
+  "about": "Blackjack is the best-known card game of the casino table, here played purely for fun with free chips and no real money, on a green felt table with a walnut rail and gold trim. You place a bet and receive two cards, while the dealer gets one card face up and one face down. Get closer to 21 than the dealer without going over and you double your bet; a natural Blackjack with your first two cards pays 3 to 2. Your chip count and both totals sit big at the top centre, so you always know where the hand stands.\n\nOn your turn you can hit for another card, stand, double down for one last card at twice the bet, or split a pair into separate hands, up to four. The dealer then turns the hidden card and must draw to 17, standing on a soft 17. Cards come from a six-deck shoe that is reshuffled when it runs low.\n\nPick Classic to keep your chip count between visits and chase your best total, or Practice to start fresh with 1,000 chips and a tip for the textbook move on every hand, a quick way to learn basic strategy. The table works with mouse, touch or keyboard.",
+  "howToPlay": "The aim of Blackjack is to finish closer to 21 than the dealer without going over. Tap chips to set your bet and press Deal. Number cards count their value, face cards count 10 and Aces count 1 or 11. Hit to take a card or Stand to keep your total. Double down to double your bet for exactly one more card, or split two cards of the same value, up to four hands.\n\nThe dealer draws to 17 and stands on a soft 17. Going over 21 loses the hand. A win doubles your bet, and a natural Blackjack pays 3 to 2. Classic keeps your chips between visits, while Practice starts with 1,000 and shows the textbook move. If your chips run out, you can start again with 1,000.",
   "controls": [
     {
       "input": "Click / Tap",
@@ -43,10 +44,13 @@
     "Hit 12 to 16 when the dealer shows 7 or higher.",
     "Double down on 11, and on 10 unless the dealer shows a 10 or an Ace.",
     "Always split Aces and 8s; never split 10s or 5s.",
-    "Not sure? Play a few hands in Practice mode: the suggested move is highlighted every time.",
-    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+    "Not sure? Play a few hands in Practice mode: the suggested move is highlighted every time."
   ],
   "faq": [
+    {
+      "question": "What are the rules of Blackjack?",
+      "answer": "Beat the dealer's total without passing 21. Aces count 1 or 11 and face cards count 10. You may hit, stand, double down or split, while the dealer must draw to 17."
+    },
     {
       "question": "Is Blackjack free to play?",
       "answer": "Yes. Blackjack is free and runs in your browser. It uses play chips only: there is no real money, no betting and nothing to buy."
